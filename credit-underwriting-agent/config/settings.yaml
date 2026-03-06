@@ -1,0 +1,16 @@
+deepseek:
+  api_key: "sk-0d10dd320a454cbe9c32febefe2f5e30"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+
+underwriting:
+  max_dti: 0.45               # Max debt-to-income ratio
+  min_credit_score: 580       # Minimum bureau score
+  max_loan_amount: 5000       # Max microloan USD
+  auto_approve_threshold: 0.75
+  auto_reject_threshold: 0.30
+  high_risk_flag_score: 0.40
+
+logging:
+  level: "INFO"
+  llm_audit_log: "logs/llm_audit.jsonl"

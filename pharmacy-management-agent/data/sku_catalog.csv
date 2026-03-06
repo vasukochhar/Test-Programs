@@ -1,0 +1,8 @@
+drug_name,sku,avg_daily_units,current_stock,unit_cost,temperature_sensitive,category
+Amoxicillin 500mg,SKU-0101,120,450,0.85,false,antibiotic
+Metformin 500mg,SKU-0204,210,800,0.45,false,diabetes
+Influenza Vaccine,SKU-0312,45,90,12.50,true,vaccine
+Lisinopril 10mg,SKU-0418,95,600,0.55,false,cardiovascular
+Insulin Glargine,SKU-0521,30,60,28.00,true,diabetes
+Paracetamol 500mg,SKU-0633,300,2100,0.12,false,analgesic
+Atorvastatin 20mg,SKU-0742,180,900,0.65,false,cardiovascular

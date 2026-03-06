@@ -1,0 +1,31 @@
+Broker: Meridian Insurance Brokers
+Date: 2026-03-01
+Submission Reference: CYB-2026-0342
+
+INSURED DETAILS:
+Company Name: NovaTech Solutions Inc.
+Industry: Software as a Service (SaaS)
+Annual Revenue: $45,000,000
+Employees: 320
+Headquarters: Austin, TX
+
+COVERAGE REQUESTED:
+Line of Business: Cyber Liability
+Limit Requested: $5,000,000
+Retention: $100,000
+Policy Period: 12 months
+
+RISK PROFILE:
+MFA Enforcement: Yes - enforced for all systems
+Endpoint Protection: CrowdStrike deployed enterprise-wide
+Backup Frequency: Daily, offsite and cloud
+Prior Claims: None in past 3 years
+SOC2 Certification: Type II - certified
+Data Types Held: PII, Payment Cards, Healthcare adjacent data
+Third Party Vendors: 45 vendors with data access
+Remote Workforce: 85% remote
+
+STATEMENT:
+NovaTech has invested significantly in cybersecurity infrastructure over the past 18 months,
+following industry guidance. All privileged access is managed via PAM solutions.
+No known incidents or breaches in the past 5 years.

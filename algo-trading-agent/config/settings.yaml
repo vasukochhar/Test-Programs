@@ -1,0 +1,28 @@
+deepseek:
+  api_key: "sk-0d10dd320a454cbe9c32febefe2f5e30"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+
+trading:
+  pair: "BTC/USDT"
+  exchange: "binance"
+  paper_mode: true
+  initial_capital: 10000.0  # USD
+
+strategy:
+  ema_fast: 9
+  ema_slow: 21
+  rsi_period: 14
+  rsi_oversold: 35
+  rsi_overbought: 65
+
+risk:
+  max_spread_percent: 0.5
+  daily_loss_limit_percent: 3.0
+  kelly_win_rate: 0.55
+  kelly_payout_ratio: 1.5
+  max_position_fraction: 0.2
+
+logging:
+  level: "INFO"
+  llm_audit_log: "logs/llm_audit.jsonl"

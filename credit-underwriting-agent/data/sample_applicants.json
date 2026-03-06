@@ -1,0 +1,47 @@
+[
+  {
+    "id": "APP-001",
+    "name": "Raj Sharma",
+    "age": 32,
+    "loan_amount": 2000,
+    "loan_term_months": 12,
+    "annual_income": 48000,
+    "monthly_debt_payments": 800,
+    "credit_score": 640,
+    "employment_status": "employed",
+    "employment_years": 4,
+    "payment_history_missed": 1,
+    "bank_balance": 3200,
+    "purpose": "home repair"
+  },
+  {
+    "id": "APP-002",
+    "name": "Priya Menon",
+    "age": 27,
+    "loan_amount": 1500,
+    "loan_term_months": 6,
+    "annual_income": 36000,
+    "monthly_debt_payments": 200,
+    "credit_score": 720,
+    "employment_status": "employed",
+    "employment_years": 2,
+    "payment_history_missed": 0,
+    "bank_balance": 5500,
+    "purpose": "education"
+  },
+  {
+    "id": "APP-003",
+    "name": "Ahmed Khan",
+    "age": 45,
+    "loan_amount": 4500,
+    "loan_term_months": 24,
+    "annual_income": 22000,
+    "monthly_debt_payments": 1100,
+    "credit_score": 540,
+    "employment_status": "self-employed",
+    "employment_years": 1,
+    "payment_history_missed": 4,
+    "bank_balance": 400,
+    "purpose": "business"
+  }
+]

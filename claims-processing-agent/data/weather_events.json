@@ -1,0 +1,4 @@
+[
+  {"date": "2026-02-28", "city": "Brisbane", "state": "QLD", "event_type": "power_outage", "duration_hours": 5, "cause": "Storm - Severe Thunderstorm", "affected_areas": ["Southside", "Inner Brisbane", "Mt Gravatt"]},
+  {"date": "2026-02-15", "city": "Sydney", "state": "NSW", "event_type": "flooding", "duration_hours": 48, "cause": "East Coast Low", "affected_areas": ["Western Sydney"]}
+]

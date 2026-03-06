@@ -1,0 +1,13 @@
+deepseek:
+  api_key: "sk-0d10dd320a454cbe9c32febefe2f5e30"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+
+underwriting:
+  auto_decline_risk: "VERY_HIGH"
+  referral_risk_levels: ["HIGH", "VERY_HIGH"]
+  max_tiv_auto: 10000000  # $10M TIV for auto-processing
+
+logging:
+  level: "INFO"
+  llm_audit_log: "logs/llm_audit.jsonl"

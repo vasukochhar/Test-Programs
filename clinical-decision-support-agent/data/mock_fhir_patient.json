@@ -1,0 +1,26 @@
+{
+  "resourceType": "Bundle",
+  "id": "patient-bundle-001",
+  "patient": {
+    "resourceType": "Patient",
+    "id": "P001",
+    "name": "John Carter",
+    "birthDate": "1968-04-12",
+    "gender": "male"
+  },
+  "conditions": [
+    {"code": "I10", "display": "Essential hypertension", "system": "ICD-10"},
+    {"code": "E11.9", "display": "Type 2 diabetes mellitus without complications", "system": "ICD-10"}
+  ],
+  "observations": [
+    {"type": "heart_rate", "value": 108, "unit": "bpm", "date": "2026-03-06"},
+    {"type": "blood_pressure_systolic", "value": 155, "unit": "mmHg", "date": "2026-03-06"},
+    {"type": "blood_glucose", "value": 13.2, "unit": "mmol/L", "date": "2026-03-06"},
+    {"type": "weight", "value": 92, "unit": "kg", "date": "2026-03-06"}
+  ],
+  "medications": [
+    {"name": "Metformin", "dose": "500mg", "frequency": "twice daily", "route": "oral"},
+    {"name": "Amlodipine", "dose": "10mg", "frequency": "once daily", "route": "oral"},
+    {"name": "Warfarin", "dose": "5mg", "frequency": "once daily", "route": "oral"}
+  ]
+}

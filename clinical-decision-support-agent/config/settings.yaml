@@ -1,0 +1,19 @@
+deepseek:
+  api_key: "sk-0d10dd320a454cbe9c32febefe2f5e30"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+
+fhir:
+  base_url: "http://localhost:8080/fhir"   # mock — overridden by local JSON
+  use_mock: true
+
+clinical:
+  max_assessment_seconds: 60
+  cardiac_risk_age_threshold: 50
+  high_heart_rate_bpm: 100
+  low_glucose_mmol: 3.9
+  high_glucose_mmol: 11.1
+
+logging:
+  level: "INFO"
+  llm_audit_log: "logs/llm_audit.jsonl"

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Viktor Petrov",
+    "dob": "1972-03-15",
+    "nationality": "RU",
+    "reason": "OFAC SDN List",
+    "list": "OFAC"
+  },
+  {
+    "name": "Kim Jong Man",
+    "dob": "1965-07-20",
+    "nationality": "KP",
+    "reason": "UN Sanctions",
+    "list": "UN"
+  },
+  {
+    "name": "Carlos Esperanza",
+    "dob": "1980-11-04",
+    "nationality": "MX",
+    "reason": "PEP - Government Official",
+    "list": "PEP"
+  }
+]

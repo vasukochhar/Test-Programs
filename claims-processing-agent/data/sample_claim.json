@@ -1,0 +1,16 @@
+{
+  "claim_id": "CLM-2026-0891",
+  "policy_number": "POL-HOME-4821",
+  "insured_name": "Sarah Bennett",
+  "claim_type": "food_spoilage",
+  "incident_date": "2026-02-28",
+  "incident_location": {"city": "Brisbane", "state": "QLD", "country": "AU"},
+  "claimed_amount": 340.00,
+  "description": "Power outage on Feb 28 2026 from approximately 6pm to 11pm caused all refrigerated and frozen food to spoil. Contents included meat, dairy, and frozen meals.",
+  "policy": {
+    "coverage_types": ["food_spoilage", "contents"],
+    "food_spoilage_limit": 500,
+    "deductible": 50,
+    "active": true
+  }
+}

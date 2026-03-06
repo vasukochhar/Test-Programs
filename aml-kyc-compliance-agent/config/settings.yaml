@@ -1,0 +1,15 @@
+deepseek:
+  api_key: "sk-0d10dd320a454cbe9c32febefe2f5e30"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+
+kyc:
+  face_match_threshold: 0.80
+  auto_approve_risk_tier: "LOW"
+  auto_review_risk_tier: "HIGH"
+  low_risk_max_score: 30
+  high_risk_min_score: 70
+
+logging:
+  level: "INFO"
+  llm_audit_log: "logs/llm_audit.jsonl"
