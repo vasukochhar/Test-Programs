@@ -1,0 +1,83 @@
+deepseek:
+  api_key: "sk-0d10dd320a454cbe9c32febefe2f5e30"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+
+# ─── Algo Trading Agent ───────────────────────────────────────────────────────
+trading:
+  pair: "BTC/USDT"
+  exchange: "binance"
+  paper_mode: true
+  initial_capital: 10000.0
+
+strategy:
+  ema_fast: 9
+  ema_slow: 21
+  rsi_period: 14
+  rsi_oversold: 35
+  rsi_overbought: 65
+
+risk:
+  max_spread_percent: 0.5
+  daily_loss_limit_percent: 3.0
+  kelly_win_rate: 0.55
+  kelly_payout_ratio: 1.5
+  max_position_fraction: 0.2
+
+# ─── Credit Underwriting Agent ────────────────────────────────────────────────
+underwriting:
+  max_dti: 0.45
+  min_credit_score: 580
+  max_loan_amount: 5000
+  auto_approve_threshold: 0.75
+  auto_reject_threshold: 0.30
+  high_risk_flag_score: 0.40
+
+# ─── AML / KYC Agent ─────────────────────────────────────────────────────────
+kyc:
+  face_match_threshold: 0.80
+  auto_approve_risk_tier: "LOW"
+  auto_review_risk_tier: "HIGH"
+  low_risk_max_score: 30
+  high_risk_min_score: 70
+
+# ─── Claims Processing Agent ──────────────────────────────────────────────────
+claims:
+  auto_process_max_amount: 500
+  fraud_score_threshold: 70
+
+# ─── Clinical Decision Support Agent ─────────────────────────────────────────
+fhir:
+  base_url: "http://localhost:8080/fhir"
+  use_mock: true
+
+clinical:
+  max_assessment_seconds: 60
+  cardiac_risk_age_threshold: 50
+  high_heart_rate_bpm: 100
+  low_glucose_mmol: 3.9
+  high_glucose_mmol: 11.1
+
+# ─── Insurance Underwriting Agent ────────────────────────────────────────────
+insurance_underwriting:
+  auto_decline_risk: "VERY_HIGH"
+  referral_risk_levels: ["HIGH", "VERY_HIGH"]
+  max_tiv_auto: 10000000
+
+# ─── Procurement Negotiator Agent ────────────────────────────────────────────
+negotiation:
+  price_elasticity_pct: 5.0
+  lead_time_elasticity_pct: 10.0
+  payment_term_elasticity_days: 15
+  max_rounds: 5
+
+# ─── Pharmacy Management Agent ───────────────────────────────────────────────
+pharmacy:
+  service_level_target: 0.985
+  forecast_days: 14
+  safety_stock_days: 7
+  low_stock_alert_days: 3
+
+logging:
+  level: "INFO"
+  llm_audit_log: "logs/llm_audit.jsonl"

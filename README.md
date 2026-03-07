@@ -1,66 +1,134 @@
 # Enterprise AI Agents Portfolio
 
-Welcome to the Enterprise AI Agents Portfolio. This repository contains a collection of **8 independent, production-grade autonomous AI agents**. These agents move beyond simple conversational bots, demonstrating complex reasoning, multi-step workflows, agent-to-agent communication, and autonomous decision-making using **DeepSeek** as the core Large Language Model (LLM) engine.
+A portfolio of **8 production-grade autonomous AI agents** that move beyond simple conversational bots, demonstrating complex reasoning, multi-step workflows, agent-to-agent communication, and autonomous decision-making using **DeepSeek** as the core LLM engine.
 
-All projects share a unified, LLM-first architecture designed for scaling in high-stakes, regulated enterprise environments.
+> **All 8 agents have been unified into a single platform** — see [`enterprise-ai-agents/`](enterprise-ai-agents/) for the current production version. The original standalone projects are preserved in their respective directories for reference.
+
+---
 
 ## 🚀 The 8 AI Agents
 
-| # | Agent Name | Directory | Core Capabilities |
+| # | Agent | Domain | Core Capabilities |
 |:---:|:---|:---|:---|
-| **1** | **Credit Underwriting Agent** | `credit-underwriting-agent/` | Logistic scoring, SHAP-style logic, hard rule checking, and LLM-driven decision narratives. |
-| **2** | **Clinical Decision Support Agent** | `clinical-decision-support-agent/` | Multi-agent coordination (Cardiologist, Pharmacist) synthesizing clinical recommendations from FHIR-like mock data. |
-| **3** | **Algo Trading Agent (Crypto)** | `algo-trading-agent/` | EMA/RSI technical indicators, Kelly Criterion position sizing, circuit breakers, and LLM trade rationales. |
-| **4** | **AML/KYC Compliance Agent** | `aml-kyc-compliance-agent/` | OCR/Biometric ingestion simulation, Sanctions/PEP watchlist screening, and formal compliance reporting. |
-| **5** | **Insurance Underwriting Agent** | `insurance-underwriting-agent/` | Unstructured document entity extraction, risk triage, quote generation, and broker email drafting. |
-| **6** | **Claims Processing Agent** | `claims-processing-agent/` | 7-agent pipeline: workflow planning, weather verification, policy checks, fraud assessment, and adjuster audit summaries. |
-| **7** | **Procurement Negotiator Agent** | `procurement-negotiator-agent/` | Private BATNA strategy calculation, prompt injection security guarding, and multi-round supplier negotiation dialogue. |
-| **8** | **Pharmacy Management Agent** | `pharmacy-management-agent/` | Inventory demand forecasting, natural language querying of stock, and DSCSA-compliant replenishment justifications. |
+| **1** | **Credit Underwriting** | Lending | Logistic scoring, hard rule checks, APPROVE / REFER / REJECT with SQLite audit log |
+| **2** | **Clinical Decision Support** | HealthTech | Multi-agent coordination (Cardiologist + Pharmacist), FHIR patient data, drug interaction detection |
+| **3** | **Algo Trading (Crypto)** | FinTech | EMA/RSI signals, Kelly Criterion position sizing, circuit breakers, LLM trade rationale & daily journal |
+| **4** | **AML / KYC Compliance** | RegTech | OCR/biometric simulation, OFAC/PEP sanctions screening, formal compliance reporting |
+| **5** | **Insurance Underwriting** | Insurance | Unstructured document entity extraction, risk triage, auto-quote generation, broker email drafting |
+| **6** | **Claims Processing** | Insurance | 7-step pipeline: workflow planning, weather verification, policy checks, fraud scoring, adjuster audit |
+| **7** | **Procurement Negotiator** | Supply Chain | BATNA strategy, prompt-injection security guard, multi-round LLM supplier negotiation |
+| **8** | **Pharmacy Management** | HealthTech | Demand forecasting, critical shortage alerts, natural language inventory queries, reorder justifications |
 
 ---
 
-## 🏗️ Core Architecture Framework
+## 📁 Repository Structure
 
-Every agent in this repository operates on a strict, production-ready framework:
-
-- **Isolated Dependency Management**: Each project is entirely self-contained with its own `requirements.txt` and package dependencies.
-- **RESTful API Native**: Every agent exposes its core functions via a **FastAPI** backend, fully documented automatically via OpenAPI/Swagger (`/docs`).
-- **Separation of Concerns**: Architecture split into strict modules (`config`, `data`, `agent/tools`, `api`). 
-- **Immutable Audit Logging**: All LLM inputs, outputs, system prompts, and final decisions are logged (via JSONL or SQLite) for full traceability and compliance.
-- **Deterministic Safeguards**: Mathematical calculations (e.g., DTI, Kelly fraction, RSI) and hard business rules are run in standard Python; the LLM handles reasoning, orchestration, and natural language synthesis.
-- **Unit Testing**: robust `pytest` suites verifying all deterministic logic offline without invoking the API.
+```
+enterprise-ai-agents/      ← ✅ UNIFIED PLATFORM (start here)
+algo-trading-agent/        ← original standalone project
+aml-kyc-compliance-agent/
+claims-processing-agent/
+clinical-decision-support-agent/
+credit-underwriting-agent/
+insurance-underwriting-agent/
+pharmacy-management-agent/
+procurement-negotiator-agent/
+```
 
 ---
 
-## 🛠️ How to Run Any Agent
+## ⚡ Unified Platform — Quick Start
 
-Since all 8 projects follow the same architectural pattern, you can run any of them using the same three steps.
+The `enterprise-ai-agents/` directory merges all 8 agents into one project with a shared config, shared LLM client, single FastAPI app, and interactive CLI.
 
-### 1. Install Dependencies
-Navigate into the specific project directory and install the requirements:
+### 1. Install dependencies
 ```powershell
-cd "d:\test programs\<project-name>"
+cd "enterprise-ai-agents"
 pip install -r requirements.txt
 ```
 
-### 2. Run the Command-Line Interface (CLI) Demo
-This will run the agent against local mock data and print the output to the console:
+### 2. Configure your API key
+Edit `enterprise-ai-agents/config/settings.yaml`:
+```yaml
+deepseek:
+  api_key: "sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+```
+
+### 3. Run any agent via CLI
+```powershell
+python main.py --agent trading
+python main.py --agent kyc
+python main.py --agent claims
+python main.py --agent clinical
+python main.py --agent credit
+python main.py --agent insurance
+python main.py --agent pharmacy
+python main.py --agent procurement
+```
+
+Or launch the **interactive menu** (no flags needed):
 ```powershell
 python main.py
 ```
 
-### 3. Run the API Server
-Start the local FastAPI server to expose endpoints:
+### 4. Start the REST API
 ```powershell
-uvicorn api.app:app --reload
+uvicorn api.app:app --reload --port 8000
 ```
-You can then hit the endpoints directly (e.g., `http://localhost:8000/health` or `http://localhost:8000/docs` to view the interactive API playground).
+Interactive docs: `http://localhost:8000/docs`
 
-### 4. Run the Test Suite
-Ensure the deterministic logic works without making live API calls:
+### 5. Run the test suite
 ```powershell
 python -m pytest tests/ -v
 ```
+32 deterministic unit tests, no API key required.
 
 ---
-*Note: These projects rely on the DeepSeek API. The API key and exact model settings are configured globally inside each project's `config/settings.yaml` file.*
+
+## 🏗️ Architecture
+
+All agents — standalone and unified — share the same production-ready principles:
+
+- **Deterministic core, LLM reasoning layer** — math (DTI, RSI, Kelly fraction, fraud score) runs in Python; the LLM handles orchestration and natural language synthesis
+- **Immutable audit logging** — every LLM call is appended to `logs/llm_audit.jsonl` (timestamp, prompt, response, latency); financial/compliance decisions additionally written to SQLite
+- **Prompt-injection protection** — the Procurement agent actively screens inbound supplier messages for adversarial payloads
+- **Fault-tolerant JSON parsing** — `parse_json()` strips LLM markdown code fences before parsing, with structured fallbacks on failure
+- **FastAPI + OpenAPI** — every agent exposed as a documented REST endpoint at `/docs`
+- **Offline-testable** — `pytest` suites use mock LLM responses; zero API calls required for CI
+
+---
+
+## 📊 Live API Test Results
+
+All 8 agents verified against the live DeepSeek API:
+
+| Agent | Result |
+|---|---|
+| Algo Trading | BUY @ $38,434 / SELL @ $37,857 · daily journal written |
+| AML / KYC | Raj Sharma LOW/APPROVE · Viktor Petrov HIGH/OFAC match → REJECT |
+| Claims Processing | Coverage ✓ · weather ✓ · fraud CLEAN · payout $290 · REVIEW |
+| Clinical Decision | HIGH cardiac risk · URGENT · Warfarin–Metformin interaction flagged |
+| Credit Underwriting | APP-001 REFER · APP-002 APPROVE · APP-003 REJECT |
+| Insurance Underwriting | NovaTech LOW risk · $18,500 premium · $5M limit · broker email generated |
+| Pharmacy Management | 2 critical shortages · 5 reorder-now items · NL query answered |
+| Procurement Negotiator | $12.50 → $12.00 → $11.75/unit over 3 negotiation rounds |
+
+---
+
+## 🛠️ Running a Standalone Original Project
+
+Each original directory is still runnable independently:
+
+```powershell
+cd "credit-underwriting-agent"
+pip install -r requirements.txt
+python main.py              # CLI demo
+uvicorn api.app:app --reload  # API server
+python -m pytest tests/ -v  # tests
+```
+
+---
+
+*Powered by [DeepSeek](https://platform.deepseek.com) · Python · FastAPI · pandas · pytest*
